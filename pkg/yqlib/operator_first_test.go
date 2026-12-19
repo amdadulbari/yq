@@ -156,6 +156,33 @@ var firstOperatorScenarios = []expressionScenario{
 		},
 	},
 	{
+		description: "No filter after a pipe",
+		skipDoc:     true,
+		document:    "{a: [10, 100, 1]}",
+		expression:  `.a | first`,
+		expected: []string{
+			"D0, P[a 0], (!!int)::10\n",
+		},
+	},
+	{
+		description: "No filter after a pipe, followed by a pipe",
+		skipDoc:     true,
+		document:    "{a: [{b: 10},{b: 100}]}",
+		expression:  `.a | first | .b`,
+		expected: []string{
+			"D0, P[a 0 b], (!!int)::10\n",
+		},
+	},
+	{
+		description: "No filter inside a collect",
+		skipDoc:     true,
+		document:    "[[1, 2], [3, 4]]",
+		expression:  `[.[] | first]`,
+		expected: []string{
+			"D0, P[], (!!seq)::- 1\n- 3\n",
+		},
+	},
+	{
 		description: "No filter on empty array returns nothing",
 		skipDoc:     true,
 		document:    "[]",

@@ -148,6 +148,13 @@ func handleToken(tokens []*token, index int, postProcessedTokens []*token) (toke
 		skipNextToken = true
 	}
 
+	if tokenIsOpType(currentToken, firstOpType) &&
+		(index == len(tokens)-1 || tokens[index+1].TokenType != openBracket) {
+		// `first` without brackets takes no argument; otherwise it would
+		// consume the preceding expression, e.g. `.a` in `.a | first`
+		currentToken.Operation = &Operation{OperationType: firstNoArgsOpType, Value: firstNoArgsOpType.Type, StringValue: currentToken.Operation.StringValue}
+	}
+
 	log.Debug("adding token to the fixed list")
 	postProcessedTokens = append(postProcessedTokens, currentToken)
 
